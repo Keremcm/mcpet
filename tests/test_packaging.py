@@ -1,8 +1,11 @@
 import configparser
 import os
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -34,6 +37,7 @@ def test_pyproject():
     assert p["tool"]["setuptools"]["packages"] == ["rizelikebap"]
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Linux-only: runs install.sh")
 def test_dry_run_writes_nothing(tmp_path):
     env = {**os.environ, "HOME": str(tmp_path), "XDG_CONFIG_HOME": str(tmp_path / "cfg")}
     for s, extra in (("install.sh", []), ("install.sh", ["--autostart-only"]), ("uninstall.sh", [])):

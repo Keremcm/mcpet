@@ -1,6 +1,11 @@
+import sys
+
+import pytest
+
 from rizelikebap import autostart
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Linux-only: systemd, XDG and install.sh")
 def test_desktop_fallback_roundtrip(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     monkeypatch.setattr(autostart, "_has_unit", lambda: False)
@@ -10,6 +15,7 @@ def test_desktop_fallback_roundtrip(tmp_path, monkeypatch):
     assert autostart.set_enabled(False) and not autostart.is_enabled()
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Linux-only: systemd, XDG and install.sh")
 def test_systemd_path_uses_enable_disable(monkeypatch):
     calls = []
 
