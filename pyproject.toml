@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rizelikebap"
+version = "0.1.0"
+description = "RizeliKebap desktop pet"
+requires-python = ">=3.11"
+dependencies = ["PyQt6"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+rizelikebap = "rizelikebap.app:main"
+
+[tool.setuptools]
+packages = ["rizelikebap"]
+
+[tool.setuptools.package-data]
+rizelikebap = ["skin.png", "assets/*.png"]

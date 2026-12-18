@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=RizeliKebap
+Comment=Desktop pet
+Exec=rizelikebap
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
